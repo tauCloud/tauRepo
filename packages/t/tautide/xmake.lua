@@ -4,6 +4,7 @@ package("tautide")
     set_license("GPL-3.0-only")
     set_urls("https://github.com/tauCloud/tauTIDE.git")
     add_versions("0.1.0-split.1", "35b8224cd2221fb4ec081b54378c74ebd05fc41a")
+    add_versions("0.1.0-split.2", "35b8224cd2221fb4ec081b54378c74ebd05fc41a")
     set_kind("library", {headeronly = true})
 
     on_install(function (package)

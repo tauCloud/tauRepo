@@ -4,6 +4,7 @@ package("taufin")
     set_license("MIT")
     set_urls("https://github.com/tauCloud/tauFIN.git")
     add_versions("0.1.0-split.1", "fe2d24a016a29681fa49e022ce9177e6e8caffc8")
+    add_versions("0.1.0-split.2", "fe2d24a016a29681fa49e022ce9177e6e8caffc8")
     add_configs("source_only", {description = "Install the source distribution without static archives", default = false, type = "boolean"})
     on_load(function (package)
         if not package:config("source_only") then

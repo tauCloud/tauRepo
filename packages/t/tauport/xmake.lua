@@ -4,6 +4,7 @@ package("tauport")
     set_license("Apache-2.0")
     set_urls("https://github.com/tauCloud/tauPORT.git")
     add_versions("0.1.0-split.1", "dd48083c3f2eef5db1dd1bca6a3b81abfc2b34d6")
+    add_versions("0.1.0-split.2", "dd48083c3f2eef5db1dd1bca6a3b81abfc2b34d6")
     set_kind("library", {headeronly = true})
 
     on_install(function (package)
