@@ -41,3 +41,7 @@ python3 -I -B scripts/sync.py
 ```
 
 The check exits with status 1 if an update is pending. The last command applies updates in the working tree.
+
+## Licensing
+
+Original registry tooling and documentation use the [MIT license](LICENSE). Mirrored recipes retain the [upstream MIT notice](licenses/repo-xmake.txt). Each package has its own license. Adding the registry does not grant rights to link or redistribute the packaged libraries.
