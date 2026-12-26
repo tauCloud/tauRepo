@@ -1,0 +1,37 @@
+name: Sync Xmake recipes
+
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [mirror.json, 'scripts/**', .github/workflows/sync.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mirror-recipes
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check synchronization rules
+        run: python3 -B -m unittest discover -s scripts
+      - name: Fetch a single snapshot and compare selected files
+        run: python3 -I -B scripts/sync.py
+      - name: Publish changed recipes
+        run: |
+          git add -- packages licenses mirror.lock.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          revision=$(python3 -c 'import json; print(json.load(open("mirror.lock.json"))["commit"])')
+          git commit -m "Sync Xmake recipes at ${revision:0:12}"
+          git push origin HEAD:main

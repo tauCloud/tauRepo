@@ -1,0 +1,5 @@
+{
+  "repository": "TabNahida/repo-xmake",
+  "branch": "main",
+  "packages": ["pace", "pace-botan"]
+}
