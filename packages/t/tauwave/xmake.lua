@@ -5,11 +5,15 @@ package("tauwave")
     set_urls("https://github.com/tauCloud/tauWAVE.git")
     add_versions("0.1.0-split.1", "c2d8629e43293c30bc9e4899ffab2b05b3f2f93b")
     add_versions("0.1.0-split.2", "47e435275138ce605831f885cedf889bbe329d60")
+    add_versions("0.1.0-alpha.1", "b55dfbe128f327ac1f258794d0f7e7bdd18db344")
     set_kind("library", {headeronly = true})
 
     on_install(function (package)
         local root = package:installdir("share/tauWAVE")
         os.mkdir(root)
+        if os.isfile("RELEASE_NOTES.md") then
+            os.cp("RELEASE_NOTES.md", root)
+        end
         for _, file in ipairs({"app", "examples", "cli", "runtime", "include", "src", "tests", "LICENSE", "README.md", "xmake.lua", "LICENSING.md"}) do
             os.cp(file, root)
         end

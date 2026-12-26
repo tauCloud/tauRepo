@@ -5,11 +5,15 @@ package("tautide")
     set_urls("https://github.com/tauCloud/tauTIDE.git")
     add_versions("0.1.0-split.1", "35b8224cd2221fb4ec081b54378c74ebd05fc41a")
     add_versions("0.1.0-split.2", "35b8224cd2221fb4ec081b54378c74ebd05fc41a")
+    add_versions("0.1.0-alpha.1", "5b449064da0d08081899b63c72353a81dd5e8709")
     set_kind("library", {headeronly = true})
 
     on_install(function (package)
         local root = package:installdir("share/tauTIDE")
         os.mkdir(root)
+        if os.isfile("RELEASE_NOTES.md") then
+            os.cp("RELEASE_NOTES.md", root)
+        end
         for _, file in ipairs({"tau_transfer", "tau_proxy", "tau_vpn", "LICENSE", "README.md", "xmake.lua", "LICENSING.md", "PORT-LINKING-LICENSE.md"}) do
             os.cp(file, root)
         end

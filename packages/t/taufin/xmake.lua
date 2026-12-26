@@ -5,6 +5,7 @@ package("taufin")
     set_urls("https://github.com/tauCloud/tauFIN.git")
     add_versions("0.1.0-split.1", "fe2d24a016a29681fa49e022ce9177e6e8caffc8")
     add_versions("0.1.0-split.2", "fe2d24a016a29681fa49e022ce9177e6e8caffc8")
+    add_versions("0.1.0-alpha.1", "91dd1a3dbfaee8a4a54d974e5d2426bc6163e69e")
     add_configs("source_only", {description = "Install the source distribution without static archives", default = false, type = "boolean"})
     on_load(function (package)
         if not package:config("source_only") then
@@ -23,6 +24,9 @@ package("taufin")
         end
         local root = package:installdir("share/tauFIN")
         os.mkdir(root)
+        if os.isfile("RELEASE_NOTES.md") then
+            os.cp("RELEASE_NOTES.md", root)
+        end
         for _, file in ipairs({"net", "src", "bench", "tests", "include", "fuzz", "LICENSE", "README.md", "xmake.lua"}) do
             os.cp(file, root)
         end

@@ -5,11 +5,15 @@ package("tauport")
     set_urls("https://github.com/tauCloud/tauPORT.git")
     add_versions("0.1.0-split.1", "dd48083c3f2eef5db1dd1bca6a3b81abfc2b34d6")
     add_versions("0.1.0-split.2", "dd48083c3f2eef5db1dd1bca6a3b81abfc2b34d6")
+    add_versions("0.1.0-alpha.1", "d13f8fa4dffdb2cb7f29fa8a312d69ee69a9cec7")
     set_kind("library", {headeronly = true})
 
     on_install(function (package)
         local root = package:installdir("share/tauPORT")
         os.mkdir(root)
+        if os.isfile("RELEASE_NOTES.md") then
+            os.cp("RELEASE_NOTES.md", root)
+        end
         for _, file in ipairs({"app", "examples", "include", "src", "tests", "LICENSE", "README.md", "xmake.lua", "NOTICE"}) do
             os.cp(file, root)
         end
