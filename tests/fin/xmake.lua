@@ -1,7 +1,7 @@
 set_project("fin-consumer")
 set_languages("cxx23")
 add_repositories("tau-repo ../..")
-add_requires("taufin 0.1.0-alpha.2")
+add_requires("taufin 0.1.0-alpha.2.1")
 target("fin-consumer")
     set_kind("binary")
     add_files("main.cpp")

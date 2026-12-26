@@ -11,6 +11,7 @@ package("tautide")
     add_versions("0.1.0-alpha.1.1", "5b449064da0d08081899b63c72353a81dd5e8709")
     add_versions("0.1.0-dev.1", "5bf2e09cf496e0859f29a48a8d617337e33a7b97")
     add_versions("0.1.0-alpha.2", "cc2fa70a82bf77faad75a2e42cd22704f1fcfe49")
+    add_versions("0.1.0-alpha.2.1", "cc2fa70a82bf77faad75a2e42cd22704f1fcfe49")
     set_kind("library", {headeronly = true})
 
     on_install(function (package)
