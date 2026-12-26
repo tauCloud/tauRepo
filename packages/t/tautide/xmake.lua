@@ -1,0 +1,18 @@
+package("tautide")
+    set_homepage("https://github.com/tauCloud/tauTIDE")
+    set_description("tauTIDE C++23 source distribution")
+    set_license("GPL-3.0-only")
+    set_urls("https://github.com/tauCloud/tauTIDE.git")
+    add_versions("0.1.0-split.1", "35b8224cd2221fb4ec081b54378c74ebd05fc41a")
+    set_kind("library", {headeronly = true})
+
+    on_install(function (package)
+        local root = package:installdir("share/tauTIDE")
+        os.mkdir(root)
+        for _, file in ipairs({"tau_transfer", "tau_proxy", "tau_vpn", "LICENSE", "README.md", "xmake.lua", "LICENSING.md", "PORT-LINKING-LICENSE.md"}) do
+            os.cp(file, root)
+        end
+    end)
+    on_test(function (package)
+        assert(os.isfile(package:installdir("share/tauTIDE/xmake.lua")))
+    end)

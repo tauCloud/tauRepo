@@ -42,6 +42,21 @@ python3 -I -B scripts/sync.py
 
 The check exits with status 1 if an update is pending. The last command applies updates in the working tree.
 
+## tauCloud components
+
+Package revision `0.1.0-split.1` pins Git commits, independently of product release tags. The daily PACE mirror does not update these pins. Keep released revisions immutable. Publish a new synchronized revision when changing component sources.
+
+| Recipe | Contents | License of the upstream code |
+|---|---|---|
+| [taufin](packages/t/taufin/xmake.lua) | Static libraries and full source, or `source_only = true` | MIT |
+| [tautide](packages/t/tautide/xmake.lua) | Selectable protocol sources and transport contracts | GPL-3.0-only or separate agreement |
+| [tauport](packages/t/tauport/xmake.lua) | Tunnel library, independent binaries, optional AnyTLS adapter | Apache-2.0 |
+| [tauwave](packages/t/tauwave/xmake.lua) | VNet switch, shared node runtime and access CLI | AGPL-3.0-only or separate agreement |
+
+For FIN, use `add_requires("taufin 0.1.0-split.1")` and `add_packages("taufin")` in a C++23 target. The [consumer test](tests/fin) links all three libraries. Run it with `xmake f -P tests/fin -y` then `xmake build -P tests/fin`.
+
+The other recipes install source distributions, not precompiled libraries. Use a host Xmake project and copy `share/tauFIN`, `share/tauTIDE`, `share/tauPORT` and `share/tauWAVE` from the installed packages, preserving all license files. Build them together for a single PACE/crypto ABI. EDGE's resolver demonstrates the workflow. No release credentials are needed.
+
 ## Licensing
 
 Original registry tooling and documentation use the [MIT license](LICENSE). Mirrored recipes retain the [upstream MIT notice](licenses/repo-xmake.txt). Each package has its own license. Adding the registry does not grant rights to link or redistribute the packaged libraries.
