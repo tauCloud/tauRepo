@@ -44,7 +44,9 @@ The check exits with status 1 if an update is pending. The last command applies 
 
 ## tauCloud components
 
-Development revision `0.1.0-dev.1` pins the gateway split. TIDE VPN builds do not need FIN. Proxy transports and PORT use only `tau_endpoint`, including the IP prefix codecs. The full FIN package still installs its device and packet stack libraries. The EDGE build selects which sources to stage and link.
+Package revision `0.1.0-alpha.2` pins the four Alpha 2 projects used by tauEDGE Alpha 4. The earlier `0.1.0-dev.1` snapshot is for development only. TIDE VPN builds do not need FIN. Proxy transports and PORT use only `tau_endpoint`, including the IP prefix codecs. The full FIN package still installs its device and packet stack libraries. The EDGE build selects which sources to stage and link.
+
+To verify a set before publishing, point `TAUCLOUD_LOCAL` at the absolute path of a trusted directory containing sibling Git checkouts of tauRepo and the components. The package recipes still check out the pinned commits. Local uncommitted files in those components are excluded. Unset the variable to use GitHub again.
 
 Package revision `0.1.0-alpha.1.1` pins Git commits, independently of product release tags. It packages the four `v0.1.0-alpha.1` releases, including the final macOS relay tuning in WAVE. The earlier `0.1.0-alpha.1` package set remains available for builds pinned before that change. The daily PACE mirror does not update these pins. Keep released revisions immutable. Publish a new synchronized revision when changing component sources.
 
