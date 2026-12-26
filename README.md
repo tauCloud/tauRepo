@@ -4,7 +4,7 @@ Xmake package registry for [tauCloud](https://github.com/tauCloud). Use it from 
 
 ```lua
 add_repositories("tau-repo https://github.com/tauCloud/tauRepo.git")
-add_requires("pace 1.3.3", {configs = {tls = true, http2 = true, http3 = true}})
+add_requires("pace 1.3.4", {configs = {tls = true, http2 = true, http3 = true}})
 
 target("app")
     set_kind("binary")
@@ -26,7 +26,7 @@ Use a single registry for the same package name. To migrate from `tab-repo`, rep
 
 ## Updates
 
-[Sync Xmake recipes](https://github.com/tauCloud/tauRepo/actions/workflows/sync.yml) checks upstream every six hours at minute 23 UTC. You can also run it from the Actions tab. It copies recipes byte for byte from one commit without running their Lua code and pushes changed snapshots to `main`. An upstream PACE release becomes available here once its recipe is published in repo-xmake. Consumers run recipe code during installation, so only mirror trusted sources.
+[Sync Xmake recipes](https://github.com/tauCloud/tauRepo/actions/workflows/sync.yml) checks upstream once a day at 00:23 UTC. You can also run it from the Actions tab. It copies recipes byte for byte from one commit without running their Lua code and pushes changed snapshots to `main`. An upstream PACE release becomes available here once its recipe is published in repo-xmake. Consumers run recipe code during installation, so only mirror trusted sources.
 
 - Add another single-file upstream package by listing its name in `mirror.json`. The expected layout is `packages/<initial>/<name>/xmake.lua`.
 - Add a tauCloud-owned package directly under the same layout and leave it out of `mirror.json`. The sync job leaves unlisted packages alone.
