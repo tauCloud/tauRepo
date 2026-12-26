@@ -7,6 +7,7 @@ package("tauport")
     add_versions("0.1.0-split.2", "dd48083c3f2eef5db1dd1bca6a3b81abfc2b34d6")
     add_versions("0.1.0-alpha.1", "d13f8fa4dffdb2cb7f29fa8a312d69ee69a9cec7")
     add_versions("0.1.0-alpha.1.1", "d13f8fa4dffdb2cb7f29fa8a312d69ee69a9cec7")
+    add_versions("0.1.0-dev.1", "b402a4d61f993f7a1d6a8fa176d99bd3db9ed736")
     set_kind("library", {headeronly = true})
 
     on_install(function (package)
