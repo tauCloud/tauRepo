@@ -6,6 +6,7 @@ package("tautide")
     add_versions("0.1.0-split.1", "35b8224cd2221fb4ec081b54378c74ebd05fc41a")
     add_versions("0.1.0-split.2", "35b8224cd2221fb4ec081b54378c74ebd05fc41a")
     add_versions("0.1.0-alpha.1", "5b449064da0d08081899b63c72353a81dd5e8709")
+    add_versions("0.1.0-alpha.1.1", "5b449064da0d08081899b63c72353a81dd5e8709")
     set_kind("library", {headeronly = true})
 
     on_install(function (package)
