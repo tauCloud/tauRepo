@@ -4,7 +4,7 @@ Xmake package registry for [tauCloud](https://github.com/tauCloud). Use it from 
 
 ```lua
 add_repositories("tau-repo https://github.com/tauCloud/tauRepo.git")
-add_requires("pace 1.3.4", {configs = {tls = true, http2 = true, http3 = true}})
+add_requires("pace 1.3.10", {configs = {tls = true, http2 = true, http3 = true}})
 
 target("app")
     set_kind("binary")
@@ -43,6 +43,8 @@ python3 -I -B scripts/sync.py
 The check exits with status 1 if an update is pending. The last command applies updates in the working tree.
 
 ## tauCloud components
+
+Development set `0.1.0-dev.6` aligns the standalone TIDE, WAVE and PORT builds on PACE 1.3.10. FIN remains unchanged.
 
 Development set `0.1.0-dev.5` updates tauTIDE to handle delayed Hysteria 2 replies across short port hops. FIN, PORT and WAVE keep their dev.4 revisions.
 
