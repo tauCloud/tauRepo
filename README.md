@@ -44,6 +44,8 @@ The check exits with status 1 if an update is pending. The last command applies 
 
 ## tauCloud components
 
+Development set `0.1.0-dev.4` updates tauTIDE to PACE 1.3.9 with native QUIC packet processing for plain Hysteria 2 clients. FIN, PORT and WAVE keep their dev.3 revisions.
+
 Development set `0.1.0-dev.2` includes the shared configuration for per-route mTLS readers and a gateway build using FIN endpoint codecs only. WAVE and EDGE use PACE 1.3.7. The FIN, TIDE and PORT revisions are unchanged from the preceding set.
 
 Package revision `0.1.0-alpha.3` pins WAVE and PORT Alpha 3 for the EDGE Alpha 5 release. The FIN and TIDE source commits remain at Alpha 2. The new version selects a consistent package set across both build profiles.
