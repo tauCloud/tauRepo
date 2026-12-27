@@ -12,6 +12,7 @@ package("tauwave")
     add_versions("0.1.0-dev.1", "74868b975d4195eeac889ac8dfed96dd54ab2379")
     add_versions("0.1.0-alpha.2", "b5236ba22fa94b642f12c7dcb832d7407f782c3b")
     add_versions("0.1.0-alpha.2.1", "b5236ba22fa94b642f12c7dcb832d7407f782c3b")
+    add_versions("0.1.0-alpha.3", "af11ad6e568d1338adb27849a49c78733442463e")
     set_kind("library", {headeronly = true})
 
     on_install(function (package)

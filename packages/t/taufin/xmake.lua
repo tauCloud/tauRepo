@@ -12,6 +12,7 @@ package("taufin")
     add_versions("0.1.0-dev.1", "6950f265e0bb2b961fa30984b410c4a0d8733d66")
     add_versions("0.1.0-alpha.2", "dbf098b032a1e0f150466f2749dbf0070b69367d")
     add_versions("0.1.0-alpha.2.1", "d70aa094fdcb4401d7f848c3ceaffc6a7a54f060")
+    add_versions("0.1.0-alpha.3", "d70aa094fdcb4401d7f848c3ceaffc6a7a54f060")
     add_configs("source_only", {description = "Install the source distribution without static archives", default = false, type = "boolean"})
     on_load(function (package)
         if not package:config("source_only") then
