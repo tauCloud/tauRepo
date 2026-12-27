@@ -44,6 +44,8 @@ The check exits with status 1 if an update is pending. The last command applies 
 
 ## tauCloud components
 
+Development set `0.1.0-dev.2` includes the shared configuration for per-route mTLS readers and a gateway build using FIN endpoint codecs only. WAVE and EDGE use PACE 1.3.7. The FIN, TIDE and PORT revisions are unchanged from the preceding set.
+
 Package revision `0.1.0-alpha.3` pins WAVE and PORT Alpha 3 for the EDGE Alpha 5 release. The FIN and TIDE source commits remain at Alpha 2. The new version selects a consistent package set across both build profiles.
 
 Package revision `0.1.0-alpha.2.1` includes the Windows IP Helper build fix in FIN and pins the four Alpha 2 projects used by tauEDGE Alpha 4. The earlier `0.1.0-dev.1` snapshot is for development only. TIDE VPN builds do not need FIN. Proxy transports and PORT use only `tau_endpoint`, including the IP prefix codecs. The full FIN package still installs its device and packet stack libraries. The EDGE build selects which sources to stage and link.
