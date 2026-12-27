@@ -1,9 +1,9 @@
 {
-  "commit": "0fe705f314fc6f6ee70bb08874308270de8de241",
+  "commit": "4132c7513cd28723992264a0e175b989c2d7333f",
   "repository": "TabNahida/repo-xmake",
   "sha256": {
     "licenses/repo-xmake.txt": "80469ea23bf26a3de5f7a53b8d24621edcdb1d3ab8131c136900731b85c1ee1e",
     "packages/p/pace-botan/xmake.lua": "6ba4c99ed2656c2c08f469a9c4fb98d3d158754c125dbe5359052b1162a0bda9",
-    "packages/p/pace/xmake.lua": "b80c4147a86252d4e9ae4710b5d00e0094c5620d55af4824b427a18d21bbc9f2"
+    "packages/p/pace/xmake.lua": "18a641b5ac8a673793e8aff435077aaf1a2505b47f5becee9c5da4f6c0bf24d9"
   }
 }
