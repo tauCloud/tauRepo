@@ -44,6 +44,8 @@ The check exits with status 1 if an update is pending. The last command applies 
 
 ## tauCloud components
 
+Development set `0.1.0-dev.7` adds an optional CUBIC upload controller to the TIDE Hysteria 2 client. WAVE, FIN and PORT keep their dev.6 revisions.
+
 Development set `0.1.0-dev.6` aligns the standalone TIDE, WAVE and PORT builds on PACE 1.3.10. FIN remains unchanged.
 
 Development set `0.1.0-dev.5` updates tauTIDE to handle delayed Hysteria 2 replies across short port hops. FIN, PORT and WAVE keep their dev.4 revisions.
