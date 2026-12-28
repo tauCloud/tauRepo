@@ -44,6 +44,8 @@ The check exits with status 1 if an update is pending. The last command applies 
 
 ## tauCloud components
 
+Development set `0.1.0-dev.9` applies backpressure when a large QUIC window causes excessive Hysteria 2 queueing. WAVE, FIN and PORT keep their dev.8 revisions.
+
 Development set `0.1.0-dev.8` bounds bulk Hysteria 2 writes on constrained multiplexed paths. WAVE, FIN and PORT keep their dev.7 revisions.
 
 Development set `0.1.0-dev.7` adds an optional CUBIC upload controller to the TIDE Hysteria 2 client. WAVE, FIN and PORT keep their dev.6 revisions.
