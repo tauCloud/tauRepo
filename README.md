@@ -44,27 +44,19 @@ The check exits with status 1 if an update is pending. The last command applies 
 
 ## tauCloud components
 
-Development set `0.1.0-dev.9` applies backpressure when a large QUIC window causes excessive Hysteria 2 queueing. WAVE, FIN and PORT keep their dev.8 revisions.
+Pin each Git repository independently using a full commit ID. Keep these pins in the consuming project. Updating one component leaves the others unchanged. The daily PACE mirror runs independently.
 
-Development set `0.1.0-dev.8` bounds bulk Hysteria 2 writes on constrained multiplexed paths. WAVE, FIN and PORT keep their dev.7 revisions.
+```lua
+add_repositories("tau-repo https://github.com/tauCloud/tauRepo.git")
+add_requires("taufin d70aa094fdcb4401d7f848c3ceaffc6a7a54f060")
+add_requires("tautide 6cacdb3b6c6e45e1e3a1002f4406889ad12cf0e2")
+add_requires("tauport f7361afa3d591cc1651f69938a0b144193552701")
+add_requires("tauwave 29e0ce29e36ce403bfcdebe883198650086dc720")
+```
 
-Development set `0.1.0-dev.7` adds an optional CUBIC upload controller to the TIDE Hysteria 2 client. WAVE, FIN and PORT keep their dev.6 revisions.
+To build from trusted local Git repositories, set `TAUCLOUD_LOCAL` to the absolute path containing tauRepo and the four sibling checkouts. Select the local registry with `add_repositories("tau-local " .. path.join(os.getenv("TAUCLOUD_LOCAL"), "tauRepo"))`. The recipes fetch committed files only.
 
-Development set `0.1.0-dev.6` aligns the standalone TIDE, WAVE and PORT builds on PACE 1.3.10. FIN remains unchanged.
-
-Development set `0.1.0-dev.5` updates tauTIDE to handle delayed Hysteria 2 replies across short port hops. FIN, PORT and WAVE keep their dev.4 revisions.
-
-Development set `0.1.0-dev.4` updates tauTIDE to PACE 1.3.9 with native QUIC packet processing for plain Hysteria 2 clients. FIN, PORT and WAVE keep their dev.3 revisions.
-
-Development set `0.1.0-dev.2` includes the shared configuration for per-route mTLS readers and a gateway build using FIN endpoint codecs only. WAVE and EDGE use PACE 1.3.7. The FIN, TIDE and PORT revisions are unchanged from the preceding set.
-
-Package revision `0.1.0-alpha.3` pins WAVE and PORT Alpha 3 for the EDGE Alpha 5 release. The FIN and TIDE source commits remain at Alpha 2. The new version selects a consistent package set across both build profiles.
-
-Package revision `0.1.0-alpha.2.1` includes the Windows IP Helper build fix in FIN and pins the four Alpha 2 projects used by tauEDGE Alpha 4. The earlier `0.1.0-dev.1` snapshot is for development only. TIDE VPN builds do not need FIN. Proxy transports and PORT use only `tau_endpoint`, including the IP prefix codecs. The full FIN package still installs its device and packet stack libraries. The EDGE build selects which sources to stage and link.
-
-To verify a set before publishing, point `TAUCLOUD_LOCAL` at the absolute path of a trusted directory containing sibling Git checkouts of tauRepo and the components. The package recipes still check out the pinned commits. Local uncommitted files in those components are excluded. Unset the variable to use GitHub again.
-
-Package revision `0.1.0-alpha.1.1` pins Git commits, independently of product release tags. It packages the four `v0.1.0-alpha.1` releases, including the final macOS relay tuning in WAVE. The earlier `0.1.0-alpha.1` package set remains available for builds pinned before that change. The daily PACE mirror does not update these pins. Keep released revisions immutable. Publish a new synchronized revision when changing component sources.
+For projects that use legacy package numbers, check out tauRepo at the commit recorded in their lockfile before resolving dependencies. Registry commit `c0447a6a6d436dc667ec96b63c722c48ef2a6738` contains the last complete mapping.
 
 | Recipe | Contents | License of the upstream code |
 |---|---|---|
@@ -73,7 +65,7 @@ Package revision `0.1.0-alpha.1.1` pins Git commits, independently of product re
 | [tauport](packages/t/tauport/xmake.lua) | Tunnel library, independent binaries, optional AnyTLS adapter | Apache-2.0 |
 | [tauwave](packages/t/tauwave/xmake.lua) | VNet switch, shared node runtime and access CLI | AGPL-3.0-only or separate agreement |
 
-For FIN, use `add_requires("taufin 0.1.0-alpha.1.1")` and `add_packages("taufin")` in a C++23 target. The [consumer test](tests/fin) links all three libraries. Run it with `xmake f -P tests/fin -y` then `xmake build -P tests/fin`.
+For FIN, use `add_packages("taufin")` in a C++23 target. The [consumer test](tests/fin) links all three libraries. Run it with `xmake f -P tests/fin -y` then `xmake build -P tests/fin`.
 
 The other recipes install source distributions, not precompiled libraries. Use a host Xmake project and copy `share/tauFIN`, `share/tauTIDE`, `share/tauPORT` and `share/tauWAVE` from the installed packages, preserving all license files. Build them together for a single PACE/crypto ABI. EDGE's resolver demonstrates the workflow. No release credentials are needed.
 
