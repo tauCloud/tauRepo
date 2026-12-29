@@ -49,7 +49,7 @@ Pin each Git repository independently using a full commit ID. Keep these pins in
 ```lua
 add_repositories("tau-repo https://github.com/tauCloud/tauRepo.git")
 add_requires("taufin d70aa094fdcb4401d7f848c3ceaffc6a7a54f060")
-add_requires("tautide e9d3e7a2db4c30d130508925f17f2c8657c40728")
+add_requires("tautide af51623279b2852cd57ee610c4c965256afe86f3")
 add_requires("tauport e4777206e0cd75eef7d0b1e25465e2861bc94d5c")
 add_requires("tauwave 176f3c9214e306eeea5ba757ffcd3bc10ac512e3")
 ```
