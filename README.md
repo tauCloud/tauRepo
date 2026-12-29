@@ -4,7 +4,7 @@ Xmake package registry for [tauCloud](https://github.com/tauCloud). Use it from 
 
 ```lua
 add_repositories("tau-repo https://github.com/tauCloud/tauRepo.git")
-add_requires("pace 1.3.10", {configs = {tls = true, http2 = true, http3 = true}})
+add_requires("pace 1.3.11", {configs = {tls = true, http2 = true, http3 = true}})
 
 target("app")
     set_kind("binary")
@@ -49,9 +49,9 @@ Pin each Git repository independently using a full commit ID. Keep these pins in
 ```lua
 add_repositories("tau-repo https://github.com/tauCloud/tauRepo.git")
 add_requires("taufin d70aa094fdcb4401d7f848c3ceaffc6a7a54f060")
-add_requires("tautide 6cacdb3b6c6e45e1e3a1002f4406889ad12cf0e2")
-add_requires("tauport f7361afa3d591cc1651f69938a0b144193552701")
-add_requires("tauwave 29e0ce29e36ce403bfcdebe883198650086dc720")
+add_requires("tautide e9d3e7a2db4c30d130508925f17f2c8657c40728")
+add_requires("tauport e4777206e0cd75eef7d0b1e25465e2861bc94d5c")
+add_requires("tauwave 176f3c9214e306eeea5ba757ffcd3bc10ac512e3")
 ```
 
 To build from trusted local Git repositories, set `TAUCLOUD_LOCAL` to the absolute path containing tauRepo and the four sibling checkouts. Select the local registry with `add_repositories("tau-local " .. path.join(os.getenv("TAUCLOUD_LOCAL"), "tauRepo"))`. The recipes fetch committed files only.
