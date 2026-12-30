@@ -1,7 +1,5 @@
 # tauRepo
 
-English · [简体中文](README.zh-CN.md)　|　[Build a FIN consumer](docs/tutorial/README.md) · [Component pins](#taucloud-components) · [Mirror updates](#updates)
-
 Xmake package registry for [tauCloud](https://github.com/tauCloud). Use it from a project's `xmake.lua` with a project-local repository declaration.
 
 ```lua
@@ -16,8 +14,6 @@ target("app")
 ```
 
 Use a single registry for the same package name. To migrate from `tab-repo`, replace its declaration and keep the existing requirements and options. Refresh cached recipes with `xrepo update-repo`. Changing the version required by an application remains a separate decision.
-
-![The consumer chooses the registry recipe and a separate component commit](docs/diagrams/resolution.svg)
 
 ## Recipes
 
